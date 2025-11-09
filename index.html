@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santé Mentale Étudiante</title>
+  <style>
+    :root {
+      --primary: #2b6cb0;
+      --secondary: #2d3748;
+      --bg: #f7fafc;
+      --card-bg: #fff;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background-color: var(--bg);
+      color: var(--secondary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    /* Video Container */
+    .video-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      transition: opacity 0.8s ease;
+    }
+
+    video {
+      width: 90%;
+      max-width: 800px;
+      max-height: 80vh;
+      border-radius: 12px;
+      object-fit: contain;
+      background: black;
+    }
+
+    /* Main Content */
+    .content {
+      display: none;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--primary);
+      margin-bottom: 30px;
+      font-size: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+      .card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Video Intro -->
+  <div class="video-container" id="videoContainer">
+    <video id="introVideo" autoplay muted playsinline>
+      <source src="intro.mp4" type="video/mp4">
+      Votre navigateur ne supporte pas la vidéo.
+    </video>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content" id="mainContent">
+    <h1>Santé Mentale Étudiante</h1>
+    <div class="grid">
+      <a href="https://www.etudiant.gouv.fr/fr/sante-mentale-2283" target="_blank" class="card">
+        <h2>Santé mentale générale</h2>
+        <p>Site officiel du gouvernement français pour les étudiants : infos sur la santé mentale, mutuelle, dispositifs d’écoute, consultations gratuites, etc.</p>
+      </a>
+
+      <a href="https://www.nightline.fr" target="_blank" class="card">
+        <h2>Nightline France</h2>
+        <p>Service d’écoute par et pour les étudiants, anonyme et gratuit, avec fiches pratiques sur sommeil, anxiété, stress, isolement...</p>
+      </a>
+
+      <a href="https://www.filsantejeunes.com" target="_blank" class="card">
+        <h2>Fil Santé Jeunes</h2>
+        <p>Informations, tchat, forum, ligne d’écoute pour les 12–25 ans. Thèmes : anxiété, alimentation, isolement, confiance en soi, dépression…</p>
+      </a>
+
+      <a href="https://www.psycom.org" target="_blank" class="card">
+        <h2>Psycom</h2>
+        <p>Ressources publiques sur le stress, les troubles anxieux, la dépression, avec outils d’auto-évaluation et conseils pour gérer les crises.</p>
+      </a>
+
+      <a href="https://santepsy.etudiant.gouv.fr" target="_blank" class="card">
+        <h2>Santé Psy Étudiants</h2>
+        <p>Jusqu’à 8 séances gratuites avec un psychologue partenaire pour les étudiants.</p>
+      </a>
+
+      <a href="https://institut-sommeil-vigilance.org" target="_blank" class="card">
+        <h2>Institut du Sommeil</h2>
+        <p>Conseils pratiques pour mieux dormir, comprendre les troubles du sommeil et réguler son rythme de vie.</p>
+      </a>
+
+      <a href="https://www.mangerbouger.fr" target="_blank" class="card">
+        <h2>Manger Bouger</h2>
+        <p>Conseils simples sur le sommeil, le stress et l’alimentation pour un meilleur équilibre de vie.</p>
+      </a>
+
+      <a href="https://www.unafam.org" target="_blank" class="card">
+        <h2>UNAFAM Jeunes</h2>
+        <p>Aide pour les jeunes ayant un proche en souffrance psychique. Soutien, compréhension, et accompagnement.</p>
+      </a>
+
+      <a href="https://www.etudiantscontrelasuicide.org" target="_blank" class="card">
+        <h2>Étudiants Contre le Suicide</h2>
+        <p>Association de prévention du suicide et de lutte contre l’isolement. Témoignages et ressources d’aide locales.</p>
+      </a>
+
+      <a href="https://www.sante-mentale.fr" target="_blank" class="card">
+        <h2>Santé Mentale France</h2>
+        <p>Plateforme nationale de référence : campagnes de prévention, dossiers thématiques et formations.</p>
+      </a>
+
+      <a href="https://www.who.int/fr/health-topics/mental-health" target="_blank" class="card">
+        <h2>OMS – Santé mentale</h2>
+        <p>Données, programmes et ressources internationales sur la santé mentale et le bien-être des jeunes.</p>
+      </a>
+
+      <a href="https://3114.fr" target="_blank" class="card">
+        <h2>3114 – Prévention du suicide</h2>
+        <p>Numéro national gratuit, disponible 24h/24 et 7j/7 pour l’écoute et le soutien psychologique.</p>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const video = document.getElementById("introVideo");
+    const container = document.getElementById("videoContainer");
+    const content = document.getElementById("mainContent");
+
+    // When video finishes
+    video.addEventListener("ended", () => {
+      container.style.opacity = "0";
+      setTimeout(() => {
+        container.style.display = "none";
+        content.style.display = "block";
+      }, 800);
+    });
+
+    // Allow unmuting on first click
+    video.addEventListener("click", () => {
+      video.muted = false;
+      video.play().catch(() => {});
+    });
+
+    // Handle autoplay issues
+    document.addEventListener("DOMContentLoaded", () => {
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          // autoplay blocked — wait for click
+          video.controls = true;
+        });
+      }
+    });
+  </script>
+</body>
+</html>
