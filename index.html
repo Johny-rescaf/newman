@@ -17,48 +17,76 @@
       font-family: "Inter", sans-serif;
       background-color: var(--bg);
       color: var(--secondary);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
     }
 
-    /* Video Container */
-    .video-container {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      background: black;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 1000;
-      transition: opacity 0.8s ease;
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(to bottom, #e6f2ff 0%, #ffffff 100%);
+      color: var(--secondary);
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+      overflow: hidden;
     }
 
-    video {
-      width: 90%;
-      max-width: 800px;
-      max-height: 80vh;
-      border-radius: 12px;
+    .hero img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 30px;
+      max-height: 150px;
       object-fit: contain;
-      background: black;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto;
+      color: var(--secondary);
     }
 
     /* Main Content */
     .content {
-      display: none;
+      display: block;
       padding: 40px 20px;
       max-width: 1200px;
       margin: auto;
     }
 
-    h1 {
-      text-align: center;
+    .category-section {
+      margin-bottom: 50px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .category-logo {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+    }
+
+    .category-header h2 {
       color: var(--primary);
-      margin-bottom: 30px;
-      font-size: 2rem;
+      font-size: 1.5rem;
+      margin: 0;
     }
 
     .grid {
@@ -81,10 +109,24 @@
       box-shadow: 0 6px 12px rgba(0,0,0,0.15);
     }
 
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
     .card h2 {
       color: var(--primary);
       font-size: 1.2rem;
-      margin-bottom: 10px;
+      margin: 0;
     }
 
     .card p {
@@ -98,9 +140,28 @@
     }
 
     @media (max-width: 600px) {
-      h1 {
-        font-size: 1.5rem;
+      .hero img {
+        max-height: 100px;
+        margin-bottom: 20px;
       }
+      
+      .hero {
+        padding: 30px 15px;
+      }
+      
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      
+      .hero p {
+        font-size: 1rem;
+      }
+      
+      .category-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
       .card {
         padding: 16px;
       }
@@ -108,111 +169,149 @@
   </style>
 </head>
 <body>
-
-  <!-- Video Intro -->
-  <div class="video-container" id="videoContainer">
-    <video id="introVideo" autoplay muted playsinline>
-      <source src="intro.mp4" type="video/mp4">
-      Votre navigateur ne supporte pas la vidéo.
-    </video>
+  <!-- Hero Section -->
+  <div class="hero">
+    <img src="/assets/header img.png" alt="ESA Saint-Luc Bruxelles">
+    <div class="hero-content">
+      <h1>Santé Mentale Étudiante</h1>
+      <p>Des ressources et services d'aide accessibles à tous les étudiants</p>
+    </div>
   </div>
 
   <!-- Main Content -->
   <div class="content" id="mainContent">
-    <h1>Santé Mentale Étudiante</h1>
-    <div class="grid">
-      <a href="https://www.etudiant.gouv.fr/fr/sante-mentale-2283" target="_blank" class="card">
-        <h2>Santé mentale générale</h2>
-        <p>Site officiel du gouvernement français pour les étudiants : infos sur la santé mentale, mutuelle, dispositifs d’écoute, consultations gratuites, etc.</p>
-      </a>
+    
+    <!-- French Services -->
+    <div class="category-section">
+      <div class="category-header">
+        <img src="/assets/aide francais.png" alt="France" class="category-logo">
+        <h2>Aides et services Français (accessibles à tous•tes !)</h2>
+      </div>
+      <div class="grid">
+        <a href="https://www.nightline.fr" target="_blank" class="card">
+          <div class="card-header">
+            <img src="/assets/nightline.png" alt="Nightline" class="card-icon">
+            <h2>nightline.fr</h2>
+          </div>
+          <p>Service d'écoute par et pour les étudiants, anonyme et gratuit, avec fiches pratiques sur sommeil, anxiété, stress, isolement...</p>
+        </a>
 
-      <a href="https://www.nightline.fr" target="_blank" class="card">
-        <h2>Nightline France</h2>
-        <p>Service d’écoute par et pour les étudiants, anonyme et gratuit, avec fiches pratiques sur sommeil, anxiété, stress, isolement...</p>
-      </a>
+        <a href="https://www.filsantejeunes.com" target="_blank" class="card">
+          <div class="card-header">
+            <img src="/assets/filesantejeune.jpg" alt="Fil Santé Jeunes" class="card-icon">
+            <h2>filsantejeunes.com</h2>
+          </div>
+          <p>Informations, tchat, forum, ligne d'écoute pour les 12–25 ans. Thèmes : anxiété, alimentation, isolement, confiance en soi, dépression…</p>
+        </a>
 
-      <a href="https://www.filsantejeunes.com" target="_blank" class="card">
-        <h2>Fil Santé Jeunes</h2>
-        <p>Informations, tchat, forum, ligne d’écoute pour les 12–25 ans. Thèmes : anxiété, alimentation, isolement, confiance en soi, dépression…</p>
-      </a>
+        <a href="https://www.psycom.org" target="_blank" class="card">
+          <div class="card-header">
+            <img src="/assets/spycom.png" alt="Psycom" class="card-icon">
+            <h2>psycom.org</h2>
+          </div>
+          <p>Ressources publiques sur le stress, les troubles anxieux, la dépression, avec outils d'auto-évaluation et conseils pour gérer les crises.</p>
+        </a>
 
-      <a href="https://www.psycom.org" target="_blank" class="card">
-        <h2>Psycom</h2>
-        <p>Ressources publiques sur le stress, les troubles anxieux, la dépression, avec outils d’auto-évaluation et conseils pour gérer les crises.</p>
-      </a>
-
-      <a href="https://santepsy.etudiant.gouv.fr" target="_blank" class="card">
-        <h2>Santé Psy Étudiants</h2>
-        <p>Jusqu’à 8 séances gratuites avec un psychologue partenaire pour les étudiants.</p>
-      </a>
-
-      <a href="https://institut-sommeil-vigilance.org" target="_blank" class="card">
-        <h2>Institut du Sommeil</h2>
-        <p>Conseils pratiques pour mieux dormir, comprendre les troubles du sommeil et réguler son rythme de vie.</p>
-      </a>
-
-      <a href="https://www.mangerbouger.fr" target="_blank" class="card">
-        <h2>Manger Bouger</h2>
-        <p>Conseils simples sur le sommeil, le stress et l’alimentation pour un meilleur équilibre de vie.</p>
-      </a>
-
-      <a href="https://www.unafam.org" target="_blank" class="card">
-        <h2>UNAFAM Jeunes</h2>
-        <p>Aide pour les jeunes ayant un proche en souffrance psychique. Soutien, compréhension, et accompagnement.</p>
-      </a>
-
-      <a href="https://www.etudiantscontrelasuicide.org" target="_blank" class="card">
-        <h2>Étudiants Contre le Suicide</h2>
-        <p>Association de prévention du suicide et de lutte contre l’isolement. Témoignages et ressources d’aide locales.</p>
-      </a>
-
-      <a href="https://www.sante-mentale.fr" target="_blank" class="card">
-        <h2>Santé Mentale France</h2>
-        <p>Plateforme nationale de référence : campagnes de prévention, dossiers thématiques et formations.</p>
-      </a>
-
-      <a href="https://www.who.int/fr/health-topics/mental-health" target="_blank" class="card">
-        <h2>OMS – Santé mentale</h2>
-        <p>Données, programmes et ressources internationales sur la santé mentale et le bien-être des jeunes.</p>
-      </a>
-
-      <a href="https://3114.fr" target="_blank" class="card">
-        <h2>3114 – Prévention du suicide</h2>
-        <p>Numéro national gratuit, disponible 24h/24 et 7j/7 pour l’écoute et le soutien psychologique.</p>
-      </a>
+        <a href="https://institut-sommeil-vigilance.org" target="_blank" class="card">
+          <div class="card-header">
+            <img src="/assets/institute sommeil.png" alt="INSV" class="card-icon">
+            <h2>institut-sommeil-vigilance.org</h2>
+          </div>
+          <p>Conseils pratiques pour mieux dormir, comprendre les troubles du sommeil et réguler son rythme de vie.</p>
+        </a>
+      </div>
     </div>
+
+    <!-- Belgian Services -->
+    <div class="category-section">
+      <div class="category-header">
+        <img src="/assets/aide et service belge.png" alt="BXL" class="category-logo">
+        <h2>Aides et services Belges</h2>
+      </div>
+      <div class="grid">
+        <a href="#" target="_blank" class="card">
+          <div class="card-header">
+            <img src="/assets/psybru.jpg" alt="PsyBru" class="card-icon">
+            <h2>PsyBru</h2>
+          </div>
+          <p>Service de soutien psychologique pour étudiants à Bruxelles.</p>
+        </a>
+
+        <a href="#" target="_blank" class="card">
+          <div class="card-header">
+            <img src="/assets/article expatica.png" alt="Expatica" class="card-icon">
+            <h2>Article Expatica</h2>
+          </div>
+          <p>Ressources santé mentale pour expatriés et étudiants internationaux.</p>
+        </a>
+
+        <a href="#" target="_blank" class="card">
+          <div class="card-header">
+            <img src="/assets/l'igne d'ecoute.png" alt="CHS" class="card-icon">
+            <h2>Ligne d'écoute</h2>
+          </div>
+          <p>Service d'écoute confidentiel et gratuit pour étudiants.</p>
+        </a>
+
+        <a href="#" target="_blank" class="card">
+          <div class="card-header">
+            <img src="/assets/aide sphychologue.png" alt="Aide psychologique" class="card-icon">
+            <h2>Aide psychologique</h2>
+          </div>
+          <p>Plateforme d'information sur les services disponibles en Belgique.</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- St-Luc Services -->
+    <div class="category-section">
+      <div class="category-header">
+        <img src="/assets/aide et service st luc.jpg" alt="ESA St-Luc" class="category-logo">
+        <h2>Aides et services à St-Luc</h2>
+      </div>
+      <div class="grid">
+        <a href="#" target="_blank" class="card">
+          <div class="card-header">
+            <img src="/assets/safepack.png" alt="Safe Pact" class="card-icon">
+            <h2>SAFE PACT</h2>
+          </div>
+          <p>Programme de soutien et d'accompagnement pour les étudiants de St-Luc.</p>
+        </a>
+
+        <a href="#" target="_blank" class="card">
+          <div class="card-header">
+            <img src="/assets/prendre rdv.png" alt="Psychologue" class="card-icon">
+            <h2>Psychologue de l'école</h2>
+          </div>
+          <p>Consultations psychologiques avec le psychologue de l'établissement.</p>
+        </a>
+
+        <a href="#" target="_blank" class="card">
+          <div class="card-header">
+            <img src="/assets/service-social.png" alt="Service Social" class="card-icon">
+            <h2>Service Social</h2>
+          </div>
+          <p>Accompagnement social et aide pour les démarches administratives.</p>
+        </a>
+
+        <a href="#" target="_blank" class="card">
+          <div class="card-header">
+            <img src="/assets/demande pour entre dan le decret.png" alt="Décret Inclusif" class="card-icon">
+            <h2>Demande pour entrer dans le décret inclusif</h2>
+          </div>
+          <p>Informations et accompagnement pour bénéficier des aménagements raisonnables.</p>
+        </a>
+
+        <a href="#" target="_blank" class="card">
+          <div class="card-header">
+            <img src="/assets/service social.png" alt="Aide à la réussite" class="card-icon">
+            <h2>Aide à la réussite</h2>
+          </div>
+          <p>Soutien pédagogique et méthodologique pour favoriser la réussite des études.</p>
+        </a>
+      </div>
+    </div>
+
   </div>
-
-  <script>
-    const video = document.getElementById("introVideo");
-    const container = document.getElementById("videoContainer");
-    const content = document.getElementById("mainContent");
-
-    // When video finishes
-    video.addEventListener("ended", () => {
-      container.style.opacity = "0";
-      setTimeout(() => {
-        container.style.display = "none";
-        content.style.display = "block";
-      }, 800);
-    });
-
-    // Allow unmuting on first click
-    video.addEventListener("click", () => {
-      video.muted = false;
-      video.play().catch(() => {});
-    });
-
-    // Handle autoplay issues
-    document.addEventListener("DOMContentLoaded", () => {
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          // autoplay blocked — wait for click
-          video.controls = true;
-        });
-      }
-    });
-  </script>
 </body>
 </html>
