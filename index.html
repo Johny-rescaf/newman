@@ -27,6 +27,10 @@
       padding: 40px 20px;
       position: relative;
       overflow: hidden;
+      min-height: 50vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .hero img {
@@ -52,40 +56,97 @@
     .hero p {
       font-size: 1.1rem;
       max-width: 700px;
-      margin: 0 auto;
+      margin: 0 auto 40px;
       color: var(--secondary);
+    }
+
+    /* Category Buttons */
+    .category-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .category-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      padding: 30px 40px;
+      background: white;
+      border: 3px solid var(--primary);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1.2rem;
+      color: var(--primary);
+      font-weight: 600;
+      min-width: 200px;
+    }
+
+    .category-btn:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .category-btn img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
     }
 
     /* Main Content */
     .content {
-      display: block;
+      display: none;
       padding: 40px 20px;
       max-width: 1200px;
       margin: auto;
+      animation: fadeIn 0.4s ease;
     }
 
-    .category-section {
-      margin-bottom: 50px;
+    .content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Back Button */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: white;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--primary);
+      color: white;
     }
 
     .category-header {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      margin-bottom: 25px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--primary);
-    }
-
-    .category-logo {
-      width: 60px;
-      height: 60px;
-      object-fit: contain;
+      text-align: center;
+      margin-bottom: 40px;
     }
 
     .category-header h2 {
       color: var(--primary);
-      font-size: 1.5rem;
+      font-size: 2rem;
       margin: 0;
     }
 
@@ -102,6 +163,9 @@
       padding: 20px;
       transition: all 0.3s ease;
       cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
     }
 
     .card:hover {
@@ -134,12 +198,15 @@
       line-height: 1.5;
     }
 
-    a {
-      text-decoration: none;
-      color: inherit;
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 20px;
+      color: #718096;
+      font-size: 0.9rem;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 768px) {
       .hero img {
         max-height: 100px;
         margin-bottom: 20px;
@@ -147,6 +214,7 @@
       
       .hero {
         padding: 30px 15px;
+        min-height: 40vh;
       }
       
       .hero h1 {
@@ -156,162 +224,173 @@
       .hero p {
         font-size: 1rem;
       }
-      
-      .category-header {
+
+      .category-buttons {
         flex-direction: column;
-        align-items: flex-start;
+        padding: 0 20px;
+      }
+
+      .category-btn {
+        min-width: auto;
+        width: 100%;
       }
       
       .card {
         padding: 16px;
       }
+
+      .category-header h2 {
+        font-size: 1.5rem;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- Hero Section -->
-  <div class="hero">
+  <!-- Hero Section with Buttons -->
+  <div class="hero" id="heroSection">
     <img src="/assets/header img.png" alt="ESA Saint-Luc Bruxelles">
     <div class="hero-content">
       <h1>Santé Mentale Étudiante</h1>
-      <p>Des ressources et services d'aide accessibles à tous les étudiants</p>
+      <p>Ici ta parole est précieuse</p>
     </div>
-  </div>
-
-  <!-- Main Content -->
-  <div class="content" id="mainContent">
     
-    <!-- French Services -->
-    <div class="category-section">
-      <div class="category-header">
-        <img src="/assets/aide francais.png" alt="France" class="category-logo">
-        <h2>Aides et services Français (accessibles à tous•tes !)</h2>
-      </div>
-      <div class="grid">
-        <a href="https://www.nightline.fr" target="_blank" class="card">
-          <div class="card-header">
-            <img src="/assets/nightline.png" alt="Nightline" class="card-icon">
-            <h2>nightline.fr</h2>
-          </div>
-          <p>Service d'écoute par et pour les étudiants, anonyme et gratuit, avec fiches pratiques sur sommeil, anxiété, stress, isolement...</p>
-        </a>
-
-        <a href="https://www.filsantejeunes.com" target="_blank" class="card">
-          <div class="card-header">
-            <img src="/assets/filesantejeune.jpg" alt="Fil Santé Jeunes" class="card-icon">
-            <h2>filsantejeunes.com</h2>
-          </div>
-          <p>Informations, tchat, forum, ligne d'écoute pour les 12–25 ans. Thèmes : anxiété, alimentation, isolement, confiance en soi, dépression…</p>
-        </a>
-
-        <a href="https://www.psycom.org" target="_blank" class="card">
-          <div class="card-header">
-            <img src="/assets/spycom.png" alt="Psycom" class="card-icon">
-            <h2>psycom.org</h2>
-          </div>
-          <p>Ressources publiques sur le stress, les troubles anxieux, la dépression, avec outils d'auto-évaluation et conseils pour gérer les crises.</p>
-        </a>
-
-        <a href="https://institut-sommeil-vigilance.org" target="_blank" class="card">
-          <div class="card-header">
-            <img src="/assets/institute sommeil.png" alt="INSV" class="card-icon">
-            <h2>institut-sommeil-vigilance.org</h2>
-          </div>
-          <p>Conseils pratiques pour mieux dormir, comprendre les troubles du sommeil et réguler son rythme de vie.</p>
-        </a>
-      </div>
+    <!-- Category Buttons -->
+    <div class="category-buttons">
+      <button class="category-btn" onclick="showCategory('stluc')">
+        <img src="/assets/aide et service st luc.jpg" alt="ESA St-Luc">
+        <span>Aides et services<br>à ESA St-Luc</span>
+      </button>
+      
+      <button class="category-btn" onclick="showCategory('bruxelles')">
+        <img src="/assets/aide et service belge.png" alt="Bruxelles">
+        <span>Aides et services<br>de la région de Bruxelles</span>
+      </button>
+      
+      <button class="category-btn" onclick="showCategory('francophone')">
+        <img src="/assets/aide francais.png" alt="Francophone">
+        <span>Aides et services<br>Francophone</span>
+      </button>
     </div>
-
-    <!-- Belgian Services -->
-    <div class="category-section">
-      <div class="category-header">
-        <img src="/assets/aide et service belge.png" alt="BXL" class="category-logo">
-        <h2>Aides et services Belges</h2>
-      </div>
-      <div class="grid">
-        <a href="#" target="_blank" class="card">
-          <div class="card-header">
-            <img src="/assets/psybru.jpg" alt="PsyBru" class="card-icon">
-            <h2>PsyBru</h2>
-          </div>
-          <p>Service de soutien psychologique pour étudiants à Bruxelles.</p>
-        </a>
-
-        <a href="#" target="_blank" class="card">
-          <div class="card-header">
-            <img src="/assets/article expatica.png" alt="Expatica" class="card-icon">
-            <h2>Article Expatica</h2>
-          </div>
-          <p>Ressources santé mentale pour expatriés et étudiants internationaux.</p>
-        </a>
-
-        <a href="#" target="_blank" class="card">
-          <div class="card-header">
-            <img src="/assets/l'igne d'ecoute.png" alt="CHS" class="card-icon">
-            <h2>Ligne d'écoute</h2>
-          </div>
-          <p>Service d'écoute confidentiel et gratuit pour étudiants.</p>
-        </a>
-
-        <a href="#" target="_blank" class="card">
-          <div class="card-header">
-            <img src="/assets/aide sphychologue.png" alt="Aide psychologique" class="card-icon">
-            <h2>Aide psychologique</h2>
-          </div>
-          <p>Plateforme d'information sur les services disponibles en Belgique.</p>
-        </a>
-      </div>
-    </div>
-
-    <!-- St-Luc Services -->
-    <div class="category-section">
-      <div class="category-header">
-        <img src="/assets/aide et service st luc.jpg" alt="ESA St-Luc" class="category-logo">
-        <h2>Aides et services à St-Luc</h2>
-      </div>
-      <div class="grid">
-        <a href="#" target="_blank" class="card">
-          <div class="card-header">
-            <img src="/assets/safepack.png" alt="Safe Pact" class="card-icon">
-            <h2>SAFE PACT</h2>
-          </div>
-          <p>Programme de soutien et d'accompagnement pour les étudiants de St-Luc.</p>
-        </a>
-
-        <a href="#" target="_blank" class="card">
-          <div class="card-header">
-            <img src="/assets/prendre rdv.png" alt="Psychologue" class="card-icon">
-            <h2>Psychologue de l'école</h2>
-          </div>
-          <p>Consultations psychologiques avec le psychologue de l'établissement.</p>
-        </a>
-
-        <a href="#" target="_blank" class="card">
-          <div class="card-header">
-            <img src="/assets/service-social.png" alt="Service Social" class="card-icon">
-            <h2>Service Social</h2>
-          </div>
-          <p>Accompagnement social et aide pour les démarches administratives.</p>
-        </a>
-
-        <a href="#" target="_blank" class="card">
-          <div class="card-header">
-            <img src="/assets/demande pour entre dan le decret.png" alt="Décret Inclusif" class="card-icon">
-            <h2>Demande pour entrer dans le décret inclusif</h2>
-          </div>
-          <p>Informations et accompagnement pour bénéficier des aménagements raisonnables.</p>
-        </a>
-
-        <a href="#" target="_blank" class="card">
-          <div class="card-header">
-            <img src="/assets/service social.png" alt="Aide à la réussite" class="card-icon">
-            <h2>Aide à la réussite</h2>
-          </div>
-          <p>Soutien pédagogique et méthodologique pour favoriser la réussite des études.</p>
-        </a>
-      </div>
-    </div>
-
   </div>
+
+  <!-- St-Luc Services -->
+  <div class="content" id="stluc">
+    <button class="back-btn" onclick="goBack()">← Retour</button>
+    <div class="category-header">
+      <h2>Aides et services à ESA St-Luc</h2>
+    </div>
+    <div class="grid">
+      <a href="https://calendly.com/psy-erg-esa-stluc/" target="_blank" class="card">
+        <div class="card-header">
+          <img src="/assets/prendre rdv.png" alt="Psychologue" class="card-icon">
+          <h2>Psychologue de l'école</h2>
+        </div>
+        <p>prends rendez vous avec Marcella!</p>
+      </a>
+
+      <a href="https://calendly.com/m-dessalines/entretien-social?month=2025-12" target="_blank" class="card">
+        <div class="card-header">
+          <img src="/assets/aide et service st luc.jpg" alt="Service Social" class="card-icon">
+          <h2>Service Social</h2>
+        </div>
+        <p>Marjorie est là!</p>
+      </a>
+
+      <a href="#" target="_blank" class="card">
+        <div class="card-header">
+          <img src="/assets/aide et service st luc.jpg" alt="Aide à la réussite" class="card-icon">
+          <h2>Aide à la réussite</h2>
+        </div>
+        <p>un vrai coaching personnel :)</p>
+      </a>
+
+      <a href="https://www.stluc-bruxelles-esa.be/SAFE-PACT" target="_blank" class="card">
+        <div class="card-header">
+          <img src="/assets/aide et service st luc.jpg" alt="Safe Pact" class="card-icon">
+          <h2>SAFE PACT</h2>
+        </div>
+        <p>vers les infos ici tu trouveras le livret à télécharger</p>
+      </a>
+    </div>
+  </div>
+
+  <!-- Belgian Services -->
+  <div class="content" id="bruxelles">
+    <button class="back-btn" onclick="goBack()">← Retour</button>
+    <div class="category-header">
+      <h2>Aides et services de la région de Bruxelles</h2>
+    </div>
+    <div class="grid">
+      <a href="https://www.psybru.be" target="_blank" class="card">
+        <div class="card-header">
+          <img src="/assets/psybru.jpg" alt="PsyBru" class="card-icon">
+          <h2>PsyBru</h2>
+        </div>
+        <p>vers le site</p>
+      </a>
+
+      <a href="https://be.brussels/en/assistance-social-health/assistance-individuals-and-families/psychological-help" target="_blank" class="card">
+        <div class="card-header">
+          <img src="/assets/aide sphychologue.png" alt="Aide psychologique" class="card-icon">
+          <h2>Aide psychologique</h2>
+        </div>
+        <p>vers les infos</p>
+      </a>
+    </div>
+  </div>
+  
+  <!-- French Services -->
+  <div class="content" id="francophone">
+    <button class="back-btn" onclick="goBack()">← Retour</button>
+    <div class="category-header">
+      <h2>Aides et services Francophone (accessibles à tous•tes !)</h2>
+    </div>
+    <div class="grid">
+      <a href="https://www.nightline.fr" target="_blank" class="card">
+        <div class="card-header">
+          <img src="/assets/nightline.png" alt="Nightline" class="card-icon">
+          <h2>nightline</h2>
+        </div>
+        <p>vers le site</p>
+      </a>
+
+      <a href="https://www.psycom.org" target="_blank" class="card">
+        <div class="card-header">
+          <img src="/assets/spycom.png" alt="Psycom" class="card-icon">
+          <h2>psycom</h2>
+        </div>
+        <p>vers le site</p>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    function showCategory(categoryId) {
+      // Hide hero section
+      document.getElementById('heroSection').style.display = 'none';
+      
+      // Hide all content sections
+      const sections = document.querySelectorAll('.content');
+      sections.forEach(section => section.classList.remove('active'));
+      
+      // Show selected category
+      document.getElementById(categoryId).classList.add('active');
+      
+      // Scroll to top
+      window.scrollTo(0, 0);
+    }
+
+    function goBack() {
+      // Hide all content sections
+      const sections = document.querySelectorAll('.content');
+      sections.forEach(section => section.classList.remove('active'));
+      
+      // Show hero section
+      document.getElementById('heroSection').style.display = 'flex';
+      
+      // Scroll to top
+      window.scrollTo(0, 0);
+    }
+  </script>
 </body>
 </html>
